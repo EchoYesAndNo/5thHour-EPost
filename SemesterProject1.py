@@ -98,6 +98,16 @@ print("Enemy Initiative:", enemy_init)
 # the character deals double damage. If the d20 rolled to attack is an unmodified ("natural") 1,
 # the attack automatically misses
 
+# 3. If the attack hits, roll damage and subtract it from the target's hit points.
+
+# 4. The second in initiative rolls to attack (and rolls damage) afterwards.
+
+# 5. Repeat steps 2-5 until one of the characters is dead.
+
+hero_init = (partyDict["Shadowheart"]["Init"]) + random.randint(1, 20)
+enemy_init = (enemyDict["Dragon"]["Init"]) + random.randint(1,20)
+print("Hero Initiative:", hero_init)
+print("Enemy Initiative:", enemy_init)
 
 hero1 = random.randint(1,20) + (partyDict["Shadowheart"]["AtkMod"])
 enemy1 = random.randint(1,20) + (enemyDict["Dragon"]["AtkMod"])
