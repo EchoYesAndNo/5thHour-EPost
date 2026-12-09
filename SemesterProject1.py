@@ -112,6 +112,7 @@ print("Enemy Initiative:", enemy_init)
 hero1 = random.randint(1,20) + (partyDict["Shadowheart"]["AtkMod"])
 enemy1 = random.randint(1,20) + (enemyDict["Dragon"]["AtkMod"])
 
+new_round = (partyDict["Shadowheart"]["HP"] > 0) and (enemyDict["Dragon"]["HP"] > 0)
 
 if hero_init >= enemy_init:
     hero_goes_first = True
