@@ -5,7 +5,7 @@
 import random, time
 
 
-#Due to weird time travelling circumstances beyond explanation, you find yourself in 2018 or so
+#Due to weird time traveling circumstances beyond explanation, you find yourself in 2018 or so
 #working for Larian Studios. Currently, they are working on the early prototypes of the hype
 #upcoming game "Baldur's Gate 3". BG3 is a game that uses the Dungeons & Dragons 5th edition rules
 #as its framework for gameplay. You have been given a basic dictionary of some of the main hero
@@ -87,11 +87,6 @@ enemyDict = {
 #20-sided die (d20) and adding their initiative modifier (If the roll is the same,
 #assume the hero goes first).
 
-hero_init = (partyDict["Shadowheart"]["Init"]) + random.randint(1, 20)
-enemy_init = (enemyDict["Dragon"]["Init"]) + random.randint(1,20)
-print("Hero Initiative:", hero_init)
-print("Enemy Initiative:", enemy_init)
-
 # 2. Rolling to attack. This is determined by rolling a 20-sided die (d20) and adding their
 # attack modifier. The attack hits if it matches or is higher than the target's Armor Class (AC).
 # If the d20 rolled to attack is an unmodified ("natural") 20, the attack automatically hits and
@@ -109,16 +104,120 @@ enemy_init = (enemyDict["Dragon"]["Init"]) + random.randint(1,20)
 print("Hero Initiative:", hero_init)
 print("Enemy Initiative:", enemy_init)
 
-hero1 = random.randint(1,20) + (partyDict["Shadowheart"]["AtkMod"])
-enemy1 = random.randint(1,20) + (enemyDict["Dragon"]["AtkMod"])
+hero_dmg_sides = 8   # 1d8
+hero_dmg_mod = 3
+enemy_dmg_sides = 10 # 1d10
+enemy_dmg_mod = 4
 
-new_round = (partyDict["Shadowheart"]["HP"] > 0) and (enemyDict["Dragon"]["HP"] > 0)
+d201 = random.randint(1, 20)
+d202 = random.randint(1, 20)
+hero = d201 + (partyDict["Shadowheart"]["AtkMod"])
+print("Heros roll:", hero)
+enemy = d202 + (enemyDict["Dragon"]["AtkMod"])
+print("Enemys roll:", enemy)
+ac1 = enemyDict["Dragon"]["AC"]
+print("Enemies Armour:", ac1)
+ac2 = partyDict["Shadowheart"]["AC"]
+print("Heroes armour:", ac2)
+damage1 = enemyDict["Dragon"]["Damage"]
+damage2 = partyDict["Shadowheart"]["Damage"]
+hp1 = enemyDict["Dragon"]["HP"]
+hp2 = partyDict["Shadowheart"]["HP"]
+
+hero_goes_first = hero_init >= enemy_init
 
 if hero_init >= enemy_init:
     hero_goes_first = True
-    print("Hero goes first")
+    print(f"Shadowheart goes first! ({hero_init} vs {enemy_init})\n")
 else:
     hero_goes_first = False
-    print("Enemy goes first")
+    print(f"Dragon goes first! ({enemy_init} vs {hero_init})\n")
 
-if hero1 
+round_num = 1
+while hp2 > 0 and hp1 > 0:
+    print(f"--- Round {round_num} ---")
+
+    if hero_init >= enemy_init:
+        hero_goes_first = True
+        print("Hero goes first")
+        if d201 == 1:
+            print("Shadowheart rolls a natural 1 and misses Dragon!")
+        elif d201 == 20 or hero >= ac1:
+            dmg = random.randint(1, hero_dmg_sides) + hero_dmg_mod
+            if d201 == 20:
+                dmg *= 2
+                print(f"Shadowheart rolls a natural 20 and deals {dmg} double damage!")
+            else:
+                print(f"Shadowheart hits Dragon for {dmg} damage!")
+            hp1 -= dmg
+            print(f"Dragon HP: {max(0, hp1)}")
+        else:
+            print("Shadowheart misses Dragon!")
+        if hp1 <= 0:
+            break
+        d20 = random.randint(1, 20)
+        total_atk = d20 + enemy
+        print(f"Dragon rolls a {d20} (Total: {total_atk}) to attack...")
+
+        if d20 == 1:
+            print("Dragon rolls a natural 1 and misses Shadowheart!")
+        elif d20 == 20 or total_atk >= ac2:
+            dmg = random.randint(1, enemy_dmg_sides) + enemy_dmg_mod
+            if d20 == 20:
+                dmg *= 2
+                print(f"Dragon rolls a natural 20 and deals {dmg} double damage!")
+            else:
+                print(f"Dragon hits Shadowheart for {dmg} damage!")
+            hp2 -= dmg
+            print(f"Shadowheart HP: {max(0, hp2)}")
+        else:
+            print("Dragon misses Shadowheart!")
+
+    else:
+        # 1. Dragon's Turn
+        d20 = random.randint(1, 20)
+        total_atk = d20 + enemy
+        print(f"Dragon rolls a {d20} (Total: {total_atk}) to attack...")
+
+        if d20 == 1:
+            print("Dragon rolls a natural 1 and misses Shadowheart!")
+        elif d20 == 20 or total_atk >= ac2:
+            dmg = random.randint(1, enemy_dmg_sides) + enemy_dmg_mod
+            if d20 == 20:
+                dmg *= 2
+                print(f"Dragon rolls a natural 20 and deals {dmg} double damage!")
+            else:
+                print(f"Dragon hits Shadowheart for {dmg} damage!")
+            hp2 -= dmg
+            print(f"Shadowheart HP: {max(0, hp2)}")
+        else:
+            print("Dragon misses Shadowheart!")
+
+        if hp2 <= 0:
+            break
+
+        d20 = random.randint(1, 20)
+        total_atk = d20 + hero
+        print(f"Shadowheart rolls a {d20} (Total: {total_atk}) to attack...")
+
+        if d20 == 1:
+            print("Shadowheart rolls a natural 1 and misses Dragon!")
+        elif d20 == 20 or total_atk >= ac1:
+            dmg = random.randint(1, hero_dmg_sides) + hero_dmg_mod
+            if d20 == 20:
+                dmg *= 2
+                print(f"Shadowheart rolls a natural 20 and deals {dmg} double damage!")
+            else:
+                print(f"Shadowheart hits Dragon for {dmg} damage!")
+            hp1 -= dmg
+            print(f"Dragon HP: {max(0, hp1)}")
+        else:
+            print("Shadowheart misses Dragon!")
+
+    round_num += 1
+    print()
+
+if hp1 > 0:
+    print("\nShadowheart wins the battle!")
+else:
+    print("\nDragon wins the battle!")
